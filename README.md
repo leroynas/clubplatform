@@ -2,6 +2,8 @@
 
 Platform voor amateursportverenigingen. Twee clubs (VV De Zwaluwen en HC Rietveld) delen één platform maar zien nooit elkaars data. De inbox werkt echt: mail wordt uit Gmail opgehaald, door AI ingedeeld, samengevat en van een antwoordvoorstel voorzien. Een vrijwilliger past het aan en keurt het goed; er gaat nooit iets automatisch de deur uit. De overige schermen (dashboard, leden, teams, agenda, vrijwilligers, contributie, instellingen) zijn klikbaar met nepdata.
 
+**Live:** https://clubplatform-zeta.vercel.app (inloggegevens van de twee testaccounts worden apart verstuurd).
+
 Ontwerpnotitie voor de volledige bouw (4–5 weken): [DESIGN.md](DESIGN.md).
 
 ## Stack
