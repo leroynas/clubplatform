@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# node / next
+node_modules/
+.next/
+out/
+.vercel/
+*.log
+.DS_Store
+.pnp.*
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+*.pem
