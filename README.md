@@ -23,7 +23,7 @@ Ontwerpnotitie voor de volledige bouw (4–5 weken): [DESIGN.md](DESIGN.md).
 pnpm install
 cp .env.example .env.local      # invullen; Supabase-waarden via `terraform output`
 pnpm db:migrate                 # SQL-migraties (supabase/migrations)
-pnpm seed                       # clubs, 2 testaccounts, 12 testmails in Gmail
+pnpm seed                       # clubs, 2 testaccounts, 12 testmails + 20 extra demo-mails in Gmail
 pnpm sync                       # mail ophalen + AI-analyse (ook via de knop in de app)
 pnpm dev                        # http://localhost:3000
 ```

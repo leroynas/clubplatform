@@ -1,4 +1,4 @@
-// Seed: clubs, mailboxen, testaccounts (1 per club) en de 12 testmails in Gmail.
+// Seed: clubs, mailboxen, testaccounts (1 per club), de 12 testmails en 20 extra demo-mails in Gmail.
 // Idempotent: opnieuw draaien maakt niets dubbel aan.
 //   pnpm seed            → alles
 //   pnpm seed --reset-passwords → nieuwe wachtwoorden voor de testaccounts
@@ -8,6 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { ImapFlow } from "imapflow";
 import MailComposer from "nodemailer/lib/mail-composer";
 import { CLUBS, plusAddress } from "../src/lib/clubs";
+import { EXTRA_MAILS } from "./extra-mails";
 import { SEED_MAILS } from "./seed-mails";
 
 const env = (k: string) => {
@@ -98,9 +99,13 @@ async function seedGmail() {
       }
     }
 
-    for (const m of SEED_MAILS) {
+    const mails = [
+      ...SEED_MAILS.map((m) => ({ m, prefix: "testmail" })),
+      ...EXTRA_MAILS.map((m) => ({ m, prefix: "extra" })),
+    ];
+    for (const { m, prefix } of mails) {
       const club = CLUBS.find((c) => c.slug === m.club)!;
-      const messageId = `<testmail-${String(m.n).padStart(2, "0")}@seed.clubplatform.test>`;
+      const messageId = `<${prefix}-${String(m.n).padStart(2, "0")}@seed.clubplatform.test>`;
 
       const lock = await imap.getMailboxLock(club.imapFolder);
       let exists = false;
@@ -111,7 +116,7 @@ async function seedGmail() {
         lock.release();
       }
       if (exists) {
-        console.log(`mail ${m.n}: bestaat al`);
+        console.log(`${prefix} ${m.n}: bestaat al`);
         continue;
       }
 
@@ -126,7 +131,7 @@ async function seedGmail() {
         .compile()
         .build();
       await imap.append(club.imapFolder, raw, [], new Date(m.date));
-      console.log(`mail ${m.n}: toegevoegd aan "${club.imapFolder}"`);
+      console.log(`${prefix} ${m.n}: toegevoegd aan "${club.imapFolder}"`);
     }
   } finally {
     await imap.logout();
