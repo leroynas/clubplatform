@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { CalendarClock, ChevronRight, Plus, Trophy, UserRound, Users } from "lucide-react";
+import { CalendarClock, Plus, Trophy, UserRound, Users } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { requireMockData, type Team } from "@/lib/mock";
 import { formatDate, trainingSummary } from "@/lib/mock/format";
@@ -34,14 +33,12 @@ export default async function TeamsPage() {
             {g.teams.map((team) => {
               const match = data.events.find((e) => e.kind === "wedstrijd" && e.teamId === team.id);
               return (
-                <Link key={team.id} href={`/teams/${team.id}`} className="group">
-                  <Card className="h-full p-5 transition-shadow group-hover:shadow-md">
+                <Card key={team.id} className="h-full p-5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-lg font-semibold">{team.name}</p>
                         <p className="text-sm text-slate-500">{team.fullName}</p>
                       </div>
-                      <ChevronRight className="size-5 text-slate-300 group-hover:text-slate-500" />
                     </div>
                     <dl className="mt-4 space-y-2 text-sm">
                       <Item icon={UserRound}>
@@ -63,8 +60,7 @@ export default async function TeamsPage() {
                         "Geen wedstrijd deze week"
                       )}
                     </div>
-                  </Card>
-                </Link>
+                </Card>
               );
             })}
           </div>

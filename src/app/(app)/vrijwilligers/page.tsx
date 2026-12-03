@@ -116,9 +116,7 @@ export default async function VrijwilligersPage() {
               <tr key={v.id} className="hover:bg-slate-50">
                 <Td className="font-medium">
                   {v.memberId && memberIds.has(v.memberId) ? (
-                    <Link href={`/leden/${v.memberId}`} className="hover:underline">
-                      {v.name}
-                    </Link>
+                    v.name
                   ) : (
                     <>
                       {v.name} <span className="text-xs font-normal text-slate-400">(geen lid)</span>

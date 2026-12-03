@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, EyeOff, HeartPulse, Info, ShieldAlert, TriangleAlert } from "lucide-react";
+import { ArrowLeft, EyeOff, HeartPulse, ShieldAlert, TriangleAlert } from "lucide-react";
 import { Badge, Card, CardHeader } from "@/components/ui";
 import { getSession } from "@/lib/session";
 import { EmailActions, ReplyEditor } from "../client";
@@ -14,9 +14,6 @@ type Extracted = {
   lidnummer?: string | null;
   team?: string | null;
   onderwerpen?: string[];
-  gevraagde_acties?: string[];
-  datums?: string[];
-  handling_note?: string;
 };
 
 type AnalysisRow = {
@@ -31,9 +28,6 @@ type AnalysisRow = {
   route_to: string;
   extracted: Extracted | null;
   suggested_reply: string | null;
-  cost_usd: number | string;
-  input_tokens: number;
-  output_tokens: number;
 };
 
 type DraftRow = {
@@ -49,7 +43,6 @@ const ACTION_LABELS: Record<string, string> = {
   antwoord_verzonden: "Antwoord goedgekeurd en verzonden",
   verzenden_mislukt: "Verzenden mislukt",
   status_gewijzigd: "Status gewijzigd",
-  opnieuw_geanalyseerd: "Opnieuw geanalyseerd",
 };
 
 export default async function EmailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -138,12 +131,6 @@ export default async function EmailPage({ params }: { params: Promise<{ id: stri
                   <CategoryBadges categories={a.categories} />
                   <FlagBadges flags={flags} />
                 </div>
-                {ex.handling_note && (
-                  <div className="flex gap-2 rounded-lg bg-blue-50 p-3 text-blue-900">
-                    <Info className="mt-0.5 size-4 shrink-0" />
-                    <p>{ex.handling_note}</p>
-                  </div>
-                )}
                 <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-2">
                   <Dt>Doorzetten naar</Dt>
                   <dd>{ROUTE_LABELS[a.route_to] ?? a.route_to}</dd>
@@ -177,24 +164,6 @@ export default async function EmailPage({ params }: { params: Promise<{ id: stri
                           ))}
                         </ul>
                       </dd>
-                    </>
-                  )}
-                  {!!ex.gevraagde_acties?.length && (
-                    <>
-                      <Dt>Actiepunten</Dt>
-                      <dd>
-                        <ul className="list-disc pl-4">
-                          {ex.gevraagde_acties.map((o) => (
-                            <li key={o}>{o}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </>
-                  )}
-                  {!!ex.datums?.length && (
-                    <>
-                      <Dt>Data</Dt>
-                      <dd>{ex.datums.join(", ")}</dd>
                     </>
                   )}
                 </dl>
@@ -268,11 +237,6 @@ export default async function EmailPage({ params }: { params: Promise<{ id: stri
                   <span className="text-xs text-slate-400">{formatDate(l.created_at)}</span>
                 </li>
               ))}
-              {a && (
-                <li className="border-t border-slate-100 pt-2 text-xs text-slate-400">
-                  AI-kosten deze mail: ${Number(a.cost_usd).toFixed(3)} ({a.input_tokens} in / {a.output_tokens} uit)
-                </li>
-              )}
             </ul>
           </Card>
         </div>

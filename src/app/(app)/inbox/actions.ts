@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { analyzePending, syncClub } from "@/lib/mail/sync";
+import { syncClub } from "@/lib/mail/sync";
 import { sendReply } from "@/lib/mail/send";
 
 export type ActionResult = { ok: boolean; message: string };
@@ -178,18 +178,4 @@ export async function setEmailStatus(emailId: string, status: string): Promise<A
   await audit(session.supabase, email.club_id, session.user.id, "status_gewijzigd", emailId, { status });
   revalidatePath("/", "layout");
   return { ok: true, message: "Status bijgewerkt." };
-}
-
-export async function reanalyze(emailId: string): Promise<ActionResult> {
-  const { session, email } = await loadOwnEmail(emailId);
-  if (!email) return { ok: false, message: "Mail niet gevonden." };
-  try {
-    await analyzePending(createAdminClient(), email.club_id, session.club, emailId);
-    await audit(session.supabase, email.club_id, session.user.id, "opnieuw_geanalyseerd", emailId);
-    revalidatePath(`/inbox/${emailId}`);
-    return { ok: true, message: "Opnieuw geanalyseerd." };
-  } catch (err) {
-    console.error("analyse mislukt", err);
-    return { ok: false, message: "Analyse mislukt." };
-  }
 }

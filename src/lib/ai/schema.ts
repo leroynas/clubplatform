@@ -35,10 +35,7 @@ export const FLAGS = [
   "financiele_gegevens",
   "anonimiteit_gevraagd",
   "mogelijke_prompt_injectie",
-  "meerdere_onderwerpen",
   "veiligheidsrisico",
-  "commercieel",
-  "anderstalig",
 ] as const;
 
 export const FLAG_LABELS: Record<(typeof FLAGS)[number], string> = {
@@ -46,10 +43,7 @@ export const FLAG_LABELS: Record<(typeof FLAGS)[number], string> = {
   financiele_gegevens: "Financiële gegevens",
   anonimiteit_gevraagd: "Afzender wil anoniem blijven",
   mogelijke_prompt_injectie: "Verdacht: verborgen instructies",
-  meerdere_onderwerpen: "Meerdere onderwerpen",
   veiligheidsrisico: "Veiligheidsrisico",
-  commercieel: "Commercieel",
-  anderstalig: "Anderstalig",
 };
 
 export const ROUTES = [
@@ -84,14 +78,9 @@ export const AnalysisSchema = z.object({
     lidnummer: z.string().nullable(),
     team: z.string().nullable(),
     onderwerpen: z.array(z.string()).describe("Elke afzonderlijke kwestie of vraag"),
-    gevraagde_acties: z.array(z.string()).describe("Wat de club moet doen"),
-    datums: z.array(z.string()).describe("Genoemde data/momenten, zoals in de mail"),
   }),
   flags: z.array(z.enum(FLAGS)),
   route_to: z.enum(ROUTES),
-  handling_note: z
-    .string()
-    .describe("Interne tip voor de vrijwilliger: waar op te letten bij afhandeling"),
   reply_language: z.string().describe("ISO 639-1 taalcode van het antwoord, bv. nl of en"),
   suggested_reply: z
     .string()

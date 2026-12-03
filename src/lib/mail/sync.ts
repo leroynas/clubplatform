@@ -70,18 +70,15 @@ export async function analyzePending(
   admin: SupabaseClient,
   clubId: string,
   club: { name: string; sport: string },
-  onlyEmailId?: string,
 ) {
-  let q = admin
+  const q = admin
     .from("emails")
     .select("id, from_name, from_email, to_email, subject, body_text, received_at, email_analyses(status)")
     .eq("club_id", clubId);
-  if (onlyEmailId) q = q.eq("id", onlyEmailId);
   const { data: emails, error } = await q;
   if (error) throw error;
 
   const todo = (emails ?? []).filter((e) => {
-    if (onlyEmailId) return true;
     const a = e.email_analyses as unknown as { status: string } | { status: string }[] | null;
     const status = Array.isArray(a) ? a[0]?.status : a?.status;
     return status !== "klaar";
@@ -121,7 +118,7 @@ export async function analyzePending(
               urgency: r.analysis.urgency,
               urgency_reason: r.analysis.urgency_reason,
               summary: r.analysis.summary,
-              extracted: { ...r.analysis.extracted, handling_note: r.analysis.handling_note },
+              extracted: r.analysis.extracted,
               flags: r.analysis.flags,
               route_to: r.analysis.route_to,
               reply_language: r.analysis.reply_language,

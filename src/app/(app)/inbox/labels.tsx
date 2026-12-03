@@ -1,4 +1,4 @@
-import { AlertTriangle, EyeOff, HeartPulse, Languages, Layers, ShieldAlert, Tag, Wallet } from "lucide-react";
+import { AlertTriangle, EyeOff, HeartPulse, ShieldAlert, Wallet } from "lucide-react";
 import { Badge, type Tone } from "@/components/ui";
 import { CATEGORY_LABELS, FLAG_LABELS } from "@/lib/ai/schema";
 
@@ -34,9 +34,6 @@ const FLAG_META: Record<string, { icon: React.ElementType; tone: Tone }> = {
   medische_info: { icon: HeartPulse, tone: "amber" },
   anonimiteit_gevraagd: { icon: EyeOff, tone: "amber" },
   financiele_gegevens: { icon: Wallet, tone: "amber" },
-  meerdere_onderwerpen: { icon: Layers, tone: "slate" },
-  anderstalig: { icon: Languages, tone: "slate" },
-  commercieel: { icon: Tag, tone: "slate" },
 };
 
 export function UrgencyBadge({ urgency }: { urgency: string | null | undefined }) {
@@ -58,8 +55,8 @@ export function CategoryBadges({ categories }: { categories: string[] }) {
 export function FlagBadges({ flags, compact = false }: { flags: string[]; compact?: boolean }) {
   return (
     <>
-      {flags.map((f) => {
-        const meta = FLAG_META[f] ?? { icon: Tag, tone: "slate" as Tone };
+      {flags.filter((f) => f in FLAG_META).map((f) => {
+        const meta = FLAG_META[f];
         const Icon = meta.icon;
         const label = FLAG_LABELS[f as keyof typeof FLAG_LABELS] ?? f;
         return (

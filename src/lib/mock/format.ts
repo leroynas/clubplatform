@@ -66,15 +66,8 @@ export function maskEmail(email: string) {
   return `${local.slice(0, 1)}${"•".repeat(Math.min(6, Math.max(3, local.length - 1)))}@${domain}`;
 }
 
-export function maskPhone(last2: string) {
-  return `06-•••• ••${last2}`;
-}
-
-export const DAY_SHORT: Record<Weekday, string> = {
+const DAY_SHORT: Record<Weekday, string> = {
   ma: "Ma", di: "Di", wo: "Wo", do: "Do", vr: "Vr", za: "Za", zo: "Zo",
-};
-export const DAY_LONG: Record<Weekday, string> = {
-  ma: "Maandag", di: "Dinsdag", wo: "Woensdag", do: "Donderdag", vr: "Vrijdag", za: "Zaterdag", zo: "Zondag",
 };
 
 export function trainingSummary(team: Team) {

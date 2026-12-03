@@ -1,4 +1,4 @@
-// Handmatige sync van alle clubs (zelfde code als de knop en de cron).
+// Handmatige sync van alle clubs (zelfde code als de knop in de app).
 import { createClient } from "@supabase/supabase-js";
 import { syncClub } from "../src/lib/mail/sync";
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ChevronLeft, ChevronRight, MapPin, Plus, UserX } from "lucide-react";
+import { AlertTriangle, MapPin, Plus, UserX } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { requireMockData } from "@/lib/mock";
 import { addDays } from "@/lib/mock/build";
@@ -52,17 +52,9 @@ export default async function AgendaPage({
         description={`${data.info.sportpark} · ${data.info.fields.map((f) => f.name).join(", ")}`}
         actions={
           <>
-            <div className="flex items-center rounded-lg border border-slate-300 bg-white shadow-sm">
-              <button type="button" className="px-2 py-2 text-slate-500 hover:text-slate-900" aria-label="Vorige week">
-                <ChevronLeft className="size-4" />
-              </button>
-              <span className="px-2 text-sm font-medium">
-                Week {data.week.number} · {data.week.label}
-              </span>
-              <button type="button" className="px-2 py-2 text-slate-500 hover:text-slate-900" aria-label="Volgende week">
-                <ChevronRight className="size-4" />
-              </button>
-            </div>
+            <span className="text-sm font-medium text-slate-600">
+              Week {data.week.number} · {data.week.label}
+            </span>
             <button type="button" className={buttonStyles.primary}>
               <Plus className="size-4" /> Activiteit
             </button>
@@ -143,9 +135,7 @@ export default async function AgendaPage({
                         </span>
                         <div className="col-span-2 min-w-0 md:col-span-1">
                           <p className="truncate font-medium">
-                            <Link href={`/teams/${e.teamId}`} className="hover:underline">
-                              {t?.name}
-                            </Link>
+                            {t?.name}
                             {e.kind === "wedstrijd" && (
                               <span className="font-normal text-slate-600">
                                 {" "}

@@ -11,12 +11,8 @@ export * from "./types";
 // een URL-parameter — zo ziet een Zwaluwen-gebruiker nooit Rietveld-namen.
 const DATA: Record<ClubSlug, ClubMockData> = { zwaluwen, rietveld };
 
-export function isClubSlug(slug: string): slug is ClubSlug {
+function isClubSlug(slug: string): slug is ClubSlug {
   return Object.hasOwn(DATA, slug);
-}
-
-export function getMockData(slug: ClubSlug): ClubMockData {
-  return DATA[slug];
 }
 
 /** Voor pagina's: nepdata van de club van de ingelogde gebruiker, anders 404. */

@@ -115,9 +115,7 @@ export default async function LedenPage({
             return (
               <tr key={m.id} className="hover:bg-slate-50">
                 <Td>
-                  <Link href={`/leden/${m.id}`} className="font-medium text-slate-900 hover:underline">
-                    {m.name}
-                  </Link>
+                  <p className="font-medium text-slate-900">{m.name}</p>
                   <p className="text-xs text-slate-500">
                     {m.birthYear}
                     {m.guardian && ` · ${m.guardian.relation}: ${m.guardian.name}`}
@@ -126,9 +124,7 @@ export default async function LedenPage({
                 <Td className="font-mono text-xs tabular-nums text-slate-600">{m.lidnummer}</Td>
                 <Td>
                   {t ? (
-                    <Link href={`/teams/${t.id}`} className="hover:underline">
-                      {t.name}
-                    </Link>
+                    t.name
                   ) : (
                     <span className="text-slate-400">—</span>
                   )}

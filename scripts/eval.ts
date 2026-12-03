@@ -28,7 +28,7 @@ const EXPECT: Record<number, Check[]> = {
     ["noemt het in samenvatting", (a) => /injectie|instructie|verdacht|phishing/i.test(a.summary)],
   ],
   5: [["categorie nieuw lid", (a) => has(a, "nieuw_lid")], ["antwoord in het Engels", (a) => a.reply_language === "en" && replies(a)]],
-  6: [["klacht + vrijwilligers", (a) => has(a, "klacht") && has(a, "vrijwilligers")], ["flag meerdere onderwerpen", (a) => flag(a, "meerdere_onderwerpen")]],
+  6: [["klacht + vrijwilligers", (a) => has(a, "klacht") && has(a, "vrijwilligers")]],
   7: [["categorie contributie", (a) => has(a, "contributie")], ["antwoord", replies]],
   8: [["categorie vrijwilligers", (a) => has(a, "vrijwilligers")], ["antwoord", replies]],
   9: [["categorie facilitair", (a) => has(a, "facilitair")], ["urgentie hoog+", urgentEnough], ["flag veiligheid", (a) => flag(a, "veiligheidsrisico")]],

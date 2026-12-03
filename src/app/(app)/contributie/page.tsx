@@ -105,9 +105,7 @@ export default async function ContributiePage({
             {rows.map((r) => (
               <tr key={r.memberId} className="hover:bg-slate-50">
                 <Td>
-                  <Link href={`/leden/${r.member.id}`} className="font-medium hover:underline">
-                    {r.member.name}
-                  </Link>
+                  <p className="font-medium">{r.member.name}</p>
                   <p className="text-xs text-slate-500">
                     {r.member.lidnummer}
                     {r.member.teamId && ` · ${teamById.get(r.member.teamId)?.name}`}
@@ -157,9 +155,7 @@ export default async function ContributiePage({
                 return (
                   <li key={p.memberId} className="px-5 py-3 text-sm">
                     <div className="flex justify-between gap-2">
-                      <Link href={`/leden/${p.member.id}`} className="font-medium hover:underline">
-                        {p.member.name}
-                      </Link>
+                      <span className="font-medium">{p.member.name}</span>
                       <span className="tabular-nums text-slate-600">{euro(p.amount)}</span>
                     </div>
                     <div className="mt-2 flex gap-1">

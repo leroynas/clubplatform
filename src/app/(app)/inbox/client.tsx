@@ -2,11 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Loader2, RefreshCw, Send, ShieldAlert, Sparkles } from "lucide-react";
+import { CheckCircle2, Loader2, RefreshCw, Send, ShieldAlert } from "lucide-react";
 import { buttonStyles, cn } from "@/components/ui";
 import {
   approveAndSend,
-  reanalyze,
   saveDraft,
   setEmailStatus,
   syncInbox,
@@ -167,10 +166,6 @@ export function EmailActions({ emailId, status }: { emailId: string; status: str
             Heropenen
           </button>
         )}
-        <button className={buttonStyles.ghost} disabled={pending} onClick={() => run(() => reanalyze(emailId))}>
-          {pending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-          Opnieuw analyseren
-        </button>
       </div>
       <Feedback result={result} />
     </div>

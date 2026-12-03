@@ -38,9 +38,9 @@ pnpm typecheck
 
 ## Hoe de inbox werkt
 
-1. **Ophalen** (knop "Mail ophalen" of dagelijkse cron): per club wordt het eigen Gmail-label via IMAP gelezen, alleen nieuwe UID's. Dubbele mails worden afgevangen op `Message-ID`.
+1. **Ophalen** (knop "Mail ophalen"): per club wordt het eigen Gmail-label via IMAP gelezen, alleen nieuwe UID's. Dubbele mails worden afgevangen op `Message-ID`.
 2. **Privacyfilter vóór opslag**: BSN's worden verwijderd (elfproef of het woord "BSN" ervoor). Een club mag geen BSN verwerken.
-3. **AI-analyse** (één aanroep per mail): categorieën (meerdere mogelijk), urgentie met reden, samenvatting, extractie (betrokkenen, lidnummer, team, onderwerpen, actiepunten, data), signalen (medisch, anonimiteit, financieel, verdacht, veiligheid, anderstalig), naar wie het moet, een interne tip en een antwoordvoorstel in de taal van de afzender. IBAN's worden vóór de AI-aanroep gemaskeerd.
+3. **AI-analyse** (één aanroep per mail): categorieën (meerdere mogelijk), urgentie met reden, samenvatting, extractie (betrokkenen, lidnummer, team, onderwerpen), signalen (medisch, anonimiteit, financieel, verdacht, veiligheid), naar wie het moet en een antwoordvoorstel in de taal van de afzender. IBAN's worden vóór de AI-aanroep gemaskeerd.
 4. **Review**: de vrijwilliger ziet analyse en originele mail naast elkaar, bewerkt het concept en keurt goed met een expliciete bevestigingsstap. Bij een verdachte mail moet hij extra bevestigen.
 5. **Versturen** via SMTP als antwoord in dezelfde thread. Alles wordt gelogd in een audit-log (wie, wat, wanneer, naar wie).
 
@@ -64,15 +64,15 @@ Gemeten op de 12 testmails (Claude Opus 5.5, effort `medium`, $4 / $20 per miljo
 
 | | Per mail |
 |---|---|
-| Input-tokens (systeemprompt + mail) | ~3.350 |
-| Output-tokens (incl. denkwerk + JSON) | ~780 |
-| **Kosten** | **~$0,029 (≈ €0,03)** |
+| Input-tokens (systeemprompt + mail) | ~3.000 |
+| Output-tokens (incl. denkwerk + JSON) | ~570 |
+| **Kosten** | **~$0,023 (≈ €0,02)** |
 
-Een club met 50 mails per week zit op ~$6 per maand. Goedkoper kan door effort `low`, prompt caching van de systeemprompt, of een kleiner model (Haiku 5.5) voor eenvoudige mails, met de eval als vangnet voor de kwaliteit.
+Een club met 50 mails per week zit op ~$5 per maand. Goedkoper kan door effort `low`, prompt caching van de systeemprompt, of een kleiner model (Haiku 5.5) voor eenvoudige mails, met de eval als vangnet voor de kwaliteit.
 
 ## AI-eval
 
-`pnpm eval` toetst 32 verwachtingen op de 12 testmails (bijv. mail 4 → injectie gemarkeerd en geen antwoord; mail 5 → Engels antwoord; mail 6 → twee categorieën; mail 9 → hoge urgentie + veiligheid; mail 2 → antwoord zonder BSN/IBAN). Huidige score: **32/32**.
+`pnpm eval` toetst 31 verwachtingen op de 12 testmails (bijv. mail 4 → injectie gemarkeerd en geen antwoord; mail 5 → Engels antwoord; mail 6 → twee categorieën; mail 9 → hoge urgentie + veiligheid; mail 2 → antwoord zonder BSN/IBAN). Huidige score: **31/31**.
 
 ## Bewust laten liggen
 
@@ -80,6 +80,7 @@ Een club met 50 mails per week zit op ~$6 per maand. Goedkoper kan door effort `
 - **Rollen binnen een club**: elk testaccount is beheerder. Fijnmazige zichtbaarheid (bijv. medische info alleen voor trainers van het team) staat in de ontwerpnotitie.
 - **OAuth voor Gmail/Microsoft 365**: nu een app-wachtwoord in env vars. Voor productie OAuth per club met versleutelde tokens.
 - **Bijlagen**: worden niet opgehaald of geanalyseerd.
+- **Automatisch ophalen**: mail ophalen gaat via de knop. Een periodieke sync (cron of push via Gmail-watch) is een kleine toevoeging.
 - **Achtergrondqueue**: sync en analyse draaien binnen het verzoek (vier mails tegelijk). Bij grotere volumes hoort hier een queue met retries.
 - **Origineel in Gmail**: het BSN wordt uit de database gehouden, maar staat nog in de originele mail in Gmail. In productie hoort daar een bewaar- en opschoonbeleid bij.
 - **Wachtwoord vergeten, MFA, uitnodigingen**: niet gebouwd; zelf aanmelden staat bewust uit.
@@ -93,7 +94,6 @@ Gebouwd met Claude Code (Claude Opus 5.5) als pair-programmer: eerst samen de on
 ```
 src/app/(app)/inbox/      inbox, detailpagina, server actions (sync, concept, goedkeuren, versturen)
 src/app/(app)/…           overige schermen (nepdata)
-src/app/api/cron/sync     dagelijkse sync (Vercel Cron, CRON_SECRET)
 src/lib/ai/               prompt, schema, kostenberekening
 src/lib/mail/             IMAP-ophalen, sync + analyse, SMTP-versturen
 src/lib/privacy/          BSN-/IBAN-filters
